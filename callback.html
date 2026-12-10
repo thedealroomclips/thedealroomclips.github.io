@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Room Clips · Sign-in complete</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Sign-in complete</h1>
+<p id="msg">Handing off to the Deal Room Clipper tool on this computer…</p>
+</main>
+<script>
+// Forward the TikTok authorization result to the local tool that started the sign-in.
+var q = location.search;
+if (q.indexOf("code=") !== -1 || q.indexOf("error=") !== -1) {
+  location.replace("http://127.0.0.1:8765/callback" + q);
+} else {
+  document.getElementById("msg").textContent = "Nothing to hand off. You can close this tab.";
+}
+</script>
+</body>
+</html>
